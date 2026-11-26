@@ -1,0 +1,21 @@
+# Used only by scripts/docker-smoke.mjs with a unique project name.
+networks:
+  default:
+    internal: true
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  api:
+    ports: !reset []
+    depends_on:
+      storage-stub:
+        condition: service_started
+  storage-stub:
+    image: savoir-backend:${BACKEND_IMAGE_TAG:-local}
+    init: true
+    command:
+      - node
+      - -e
+      - "require('node:http').createServer((req,res) => {res.writeHead(req.method === 'HEAD' ? 200 : 405); res.end();}).listen(9000, '0.0.0.0')"

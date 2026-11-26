@@ -1,0 +1,13 @@
+.code { border-radius:18px; overflow:hidden; background:#0a1a14; color:#cfe8d9; min-width:0; }
+.code header,.code footer { background:#0f2a21; padding:16px 20px; }
+.code header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.code header > span { border-radius:99px; padding:4px 10px; background:#294a3d; }
+.code button { border:1px solid #527766; border-radius:10px; background:#1f5a45; color:white; padding:8px 12px; white-space:nowrap; cursor:pointer; }
+.code button[aria-checked=true] { background:#cfe8d9; color:#14201b; }
+.code button:focus-visible { outline:3px solid #cfe8d9; outline-offset:3px; }
+.codeBody { max-height:360px; overflow-y:auto; padding:20px; font:13px/1.8 monospace; }
+.codeBody > div { display:grid; grid-template-columns:32px minmax(0,1fr); }
+.code code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.lineNumber { user-select:none; color:#719788; }
+.comment { color:#8aad9b; }.disallow { color:#ffaaaa; }.source { color:#cfe8d9; }
+.added { background:#163e2d; }.removed { background:#512929; }

@@ -1,0 +1,70 @@
+name: Kane cloud verification
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Qualification is free of provider runs. Title requires separate approval.
+        required: true
+        type: choice
+        options: [qualify, native-plan, title]
+permissions:
+  contents: read
+concurrency:
+  group: savoir-cloud-title
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.event.repository.private &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      github.run_attempt == '1' &&
+      vars.CLOUD_CI_ALLOWANCE_VERIFIED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: server/.nvmrc
+      - name: Install and build before providing credentials
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/kane" --no-audit --no-fund @testmuai/kane-cli@0.10.9
+      - name: Inspect the native remote plugin without dispatch
+        if: inputs.operation == 'native-plan'
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+        run: node scripts/cloud-verification/remote-preflight.mjs "$RUNNER_TEMP/kane/node_modules/@testmuai/kane-cli/bin/kane-cli.cjs"
+      - name: Install Linux isolation tools
+        if: inputs.operation != 'native-plan'
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y haproxy socat
+      - name: Qualify and optionally submit the approved title
+        if: inputs.operation != 'native-plan'
+        env:
+          OPERATION: ${{ inputs.operation }}
+          APPROVED_RUN: ${{ vars.CLOUD_TITLE_APPROVED_RUN_NUMBER }}
+          APPROVED_SHA: ${{ vars.CLOUD_TITLE_APPROVED_SHA }}
+          PROVIDER_COST_VERIFIED: ${{ vars.CLOUD_TESTMU_ZERO_CHARGE_VERIFIED }}
+          UPLOAD_HOST: ${{ vars.CLOUD_TESTMU_UPLOAD_HOST }}
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+          VERIFICATION_EVIDENCE_KEY: ${{ secrets.VERIFICATION_EVIDENCE_KEY }}
+        run: bash scripts/cloud-verification/host.sh
+      - name: Retain only encrypted evidence and sanitized settlement
+        if: ${{ always() && inputs.operation == 'title' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: title-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/savoir-proof/
+          retention-days: 1
+          if-no-files-found: ignore

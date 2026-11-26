@@ -1,0 +1,12 @@
+# Stage 7B.5 dependency handoff
+
+**Ready only for separately authorized reconciliation preparation.** Stage 0058 provides private attempt/outbox, rate and reconciliation paths. The operator shadow UI reads observations and imports permitted evidence. Missing account identifiers, exports, retention policy and price effective windows prevent verified production expense. The legacy one-unit SQL settlement remains independent of vendor valuation.
+
+1. Security and Finance specify which merchant/provider accounts, original currencies, periods, evidence owners and redacted fields can be used. Acquire explicit consent before collecting exports. Restrict raw evidence to the private role and record immutable source hashes.
+2. FinOps maps SKU, endpoint, model snapshot, tier, tool and rate window to immutable rate versions. Record unknowns rather than borrowing prices across direct/aggregator or Standard/Live.
+3. Platform joins event/root/attempt and provider references to invoice objects. Deduplicate by source account, invoice, line and revision. One attempt may incur many disjoint line items; one invoice may aggregate many attempts. Leave unmatched residuals visible; do not apportion them as verified direct charges.
+4. Reconcile shared grounding, committed packs and unused capacity once. Separately allocate storage, worker and payment costs. Compare currency-matched known subtotal, provider-reported expense and reconciled amount. Define tolerance, lag and close/reopen approvers before declaring periods complete.
+5. Validate duplicate imports, late corrections, invoice-before-receipt, mixed currencies and out-of-period rates with synthetic data. Require least privilege, zero cross-tenant leakage, one immutable correction per revision, known subtotal plus null incomplete total, and no customer-wallet mutation.
+6. Produce a Finance-reviewed variance report and a capacity evidence packet. Escalate missing costly routes, unbounded attempts or tenant isolation defects as release blockers. A cleared accounting period alone grants no authority to change prices or activate charging.
+
+**Risk priority.** Highest exposure is mismatched financial identity across attempts, models and accounts. Next are shared/free allowance duplication and unpriced retries. Actual rates, production utilization and reconciliation tolerances are pending owner evidence. No invoice import was executed during this audit.

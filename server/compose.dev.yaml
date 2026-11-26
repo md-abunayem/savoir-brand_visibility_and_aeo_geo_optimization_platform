@@ -1,0 +1,46 @@
+x-development: &development
+  image: savoir-backend-dev:${BACKEND_IMAGE_TAG:-local}
+  build:
+    target: development
+  environment:
+    NODE_ENV: development
+  volumes:
+    - ./src:/app/src:ro
+
+services:
+  frontend:
+    image: savoir-frontend-dev:${FRONTEND_IMAGE_TAG:-local}
+    build:
+      context: ../client
+      target: development
+    environment:
+      NODE_ENV: development
+      API_ORIGIN: http://api:8000
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    volumes:
+      - ../client/app:/app/app:ro
+      - ../client/components:/app/components:ro
+      - ../client/lib:/app/lib:ro
+      - ../client/public:/app/public:ro
+      - ../client/next.config.ts:/app/next.config.ts:ro
+      - ../client/postcss.config.mjs:/app/postcss.config.mjs:ro
+      - ../client/tsconfig.json:/app/tsconfig.json:ro
+  api:
+    <<: *development
+    command: ["node", "--import", "tsx", "--watch", "src/index.ts"]
+  technical-audit-worker:
+    <<: *development
+    command: ["npm", "run", "technical-audit:dev"]
+  monitoring-worker:
+    <<: *development
+    command: ["npm", "run", "monitoring:dev"]
+  publishing-worker:
+    <<: *development
+    command: ["npm", "run", "publishing:dev"]
+  email-worker:
+    <<: *development
+    command: ["npm", "run", "email:dev"]
+  general-worker:
+    <<: *development
+    command: ["npm", "run", "worker:dev"]

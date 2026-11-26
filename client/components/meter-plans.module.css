@@ -1,0 +1,120 @@
+.meter {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  color: inherit;
+}
+.panel {
+  background: var(--card, Canvas);
+  color: var(--foreground, CanvasText);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 24px);
+  min-width: 0;
+}
+.heading,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.fields,
+.meter fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.meter fieldset,
+.calc {
+  min-width: 0;
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  border-radius: 8px;
+}
+.meter legend,
+.meter h3,
+.meter h4 {
+  font-weight: 650;
+}
+.meter label {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: 0.84rem;
+}
+.meter label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.meter input,
+.meter select,
+.meter button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.42rem 0.55rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.meter select option {
+  color: CanvasText;
+  background: Canvas;
+}
+.meter button {
+  cursor: pointer;
+}
+.meter button:hover:enabled {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.meter button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.meter details,
+.meter fieldset p,
+.actions {
+  grid-column: 1/-1;
+}
+.meter details {
+  padding: 0.65rem 0;
+}
+.meter summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.meter details[open] > summary {
+  margin-bottom: 0.75rem;
+}
+.scroll,
+.calc {
+  overflow-x: auto;
+}
+.meter table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+}
+.meter th,
+.meter td {
+  text-align: left;
+  padding: 0.48rem;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.meter p {
+  margin: 0.7rem 0;
+  line-height: 1.5;
+}
+.meter p[role="alert"] {
+  color: #ac432a;
+}
+.actions {
+  justify-content: flex-start;
+}

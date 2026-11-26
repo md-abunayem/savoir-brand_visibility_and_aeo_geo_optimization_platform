@@ -1,0 +1,148 @@
+{
+  "planHash": "6fedc84297dd6823036ebe300c8fbca5aa359b172f709e49c6dc69d55466398c",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-16T09:19:28.8003503Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "client-typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E savoir-client@0.1.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 59849
+      },
+      {
+        "name": "client-lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E savoir-client@0.1.0 lint\r\n\u003E eslint .\r\n\r\n",
+        "durationMs": 109699
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E savoir-client@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.0 D:/Startup Projects/Savoir/client\r\n\r\n\r\n Test Files  8 passed (8)\r\n      Tests  45 passed (45)\r\n   Start at  15:17:39\r\n   Duration  4.42s (import 32%, transform 29%, tests 24%, worker 14%)\r\n\r\n    Isolate  8 workers spawned \u00B7 ~2.46s startup each (spawn \u002B environment, per file)\r\n             at least ~351ms faster with isolate: false \u2014 reuses workers across files instead of one per file\r\n\r\n",
+        "durationMs": 11547,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 45,
+          "testsPassed": 45,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "client-production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E savoir-client@0.1.0 build\r\n\u003E node init \u0026\u0026 next build\r\n\r\n\u25B2 Next.js 16.4.5 (Turbopack)\r\n\u2713 Running next.config.ts took 326ms\r\n- Experiments (use with caution):\r\n  \u00B7 proxyTimeout: 180000\r\n\r\n  Creating an optimized production build ...\r\n\u2713 Compiled successfully in 18.8s\r\n  Running TypeScript ...\r\n  Finished TypeScript in 27.6s ...\r\n  Collecting page data using 7 workers ...\r\n  Generating static pages using 7 workers (0/33) ...\r\n  Generating static pages using 7 workers (8/33) \r\n  Generating static pages using 7 workers (16/33) \r\n  Generating static pages using 7 workers (24/33) \r\n\u2713 Generating static pages using 7 workers (33/33) in 5.6s\r\n  Finalizing page optimization ...\r\n\r\nRoute (app)\r\n\u250C \u25CB /\r\n\u251C \u25CB /_not-found\r\n\u251C \u25CB /account\r\n\u251C \u25CB /actions\r\n\u251C \u25CB /answers\r\n\u251C \u25CB /auth/callback/google\r\n\u251C \u25CB /axo\r\n\u251C \u25CB /billing\r\n\u251C \u25CB /citations\r\n\u251C \u25CB /competitors\r\n\u251C \u25CB /connections\r\n\u251C \u25CB /content\r\n\u251C \u25CB /content/studio\r\n\u251C \u25CB /dashboard\r\n\u251C \u25CB /forgot-password\r\n\u251C \u25CB /grader\r\n\u251C \u0192 /grader/[shareToken]\r\n\u251C \u25CB /help\r\n\u251C \u25CB /help/api\r\n\u251C \u25CB /login\r\n\u251C \u25CB /monitoring\r\n\u251C \u25CB /onboarding\r\n\u251C \u25CB /operator\r\n\u251C \u25CB /projects\r\n\u251C \u0192 /projects/[projectId]/progress\r\n\u251C \u0192 /projects/[projectId]/settings\r\n\u251C \u25CB /projects/new\r\n\u251C \u25CB /prompts\r\n\u251C \u25CB /reporting\r\n\u251C \u25CB /reset-password\r\n\u251C \u25CB /signup\r\n\u251C \u25CB /technical\r\n\u251C \u25CB /traffic\r\n\u251C \u25CB /verify-email\r\n\u2514 \u25CB /visibility\r\n\r\n\r\n\u25CB  (Static)   prerendered as static content\r\n\u0192  (Dynamic)  server-rendered on demand\r\n\r\n",
+        "durationMs": 104106
+      },
+      {
+        "name": "client-home-route",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022 class=\u0022-eMQ0q_variable wX1fvW_variable\u0022 data-scroll-behavior=\u0022smooth\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/media/Fraunces_Variable-s.p.24tivhgkz9rhh.ttf\u0022 as=\u0022font\u0022 crossorigin=\u0022\u0022 type=\u0022font/ttf\u0022/\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/media/Inter_Variable-s.p.2la4dbfrngu72.ttf\u0022 as=\u0022font\u0022 crossorigin=\u0022\u0022 type=\u0022font/ttf\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/2hi2nu55b1xym.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/1ku7hywx8ulyh.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink href=\u0022/_next/static/chunks/094b3aiz1byt4.css\u0022 rel=\u0022stylesheet\u0022 as=\u0022style\u0022 data-precedence=\u0022dynamic\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/3be5ypa669k_3.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/1k2w3nq2-wg_-.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3jn_x8ihwq16e.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1r4tpu9kyu516.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-2u1d16houkiyo.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/100nyxsa-rs7v.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/0hrswj2rbqrbb.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3zt_16xndew4w.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/chunks/17t2qkeifml1z.js\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022/\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/chunks/17ih6q2aa7h-y.js\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022/\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/chunks/0w9z78cn6gqx0.js\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022/\u003E\u003Ctitle\u003ESavoir \u2014 AI visibility\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Understand how your brand appears in AI answers.\u0022/\u003E\u003Cmeta name=\u0022robots\u0022 content=\u0022noindex, nofollow\u0022/\u003E\u003Cmeta name=\u0022next-size-adjust\u0022 content=\u0022\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cscript\u003Etry{var theme=localStorage.getItem(\u0027savoir-theme\u0027);document.documentElement.classList.toggle(\u0027dark\u0027,theme===\u0027dark\u0027||(!theme\u0026\u0026matchMedia(\u0027(prefers-color-scheme: dark)\u0027).matches))}catch{}\u003C/script\u003E\u003C!--$?--\u003E\u003Ctemplate id=\u0022B:0\u0022\u003E\u003C/template\u003E\u003Cmain class=\u0022standalone\u0022 role=\u0022status\u0022 aria-live=\u0022polite\u0022\u003E\u003Cp class=\u0022eyebrow\u0022\u003ESavoir\u003C/p\u003E\u003Ch1\u003EOpening your workspace\u2026\u003C/h1\u003E\u003C/main\u003E\u003C!--/$--\u003E\u003Cscript\u003ErequestAnimationFrame(function(){$RT=performance.now()});\u003C/script\u003E\u003Cscript id=\u0022_R_\u0022\u003E(globalThis[\u0022TURBOPACK\u0022] || (globalThis[\u0022TURBOPACK\u0022] = [])).push({\u0022otherChunks\u0022:[\u0022static/chunks/3be5ypa669k_3.js\u0022,\u0022static/chunks/1k2w3nq2-wg_-.js\u0022,\u0022static/chunks/3jn_x8ihwq16e.js\u0022,\u0022static/chunks/1r4tpu9kyu516.js\u0022],\u0022runtimeModuleIds\u0022:[94553]});\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3be5ypa669k_3.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cdiv hidden id=\u0022S:0\u0022\u003E\u003Cdiv class=\u0022app-shell workspace-shell overview-shell\u0022\u003E\u003Ca href=\u0022#main\u0022 class=\u0022skip-link\u0022\u003ESkip to content\u003C/a\u003E\u003Caside class=\u0022sidebar\u0022 aria-label=\u0022Workspace navigation\u0022\u003E\u003Cdiv class=\u0022sidebar-brand-row\u0022\u003E\u003Ca class=\u0022brand\u0022 aria-label=\u0022Savoir home\u0022 href=\u0022/dashboard\u0022\u003E\u003Cspan class=\u0022brand-mark\u0022 aria-hidden=\u0022true\u0022\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003Ci\u003E\u003C/i\u003E\u003C/span\u003E\u003Cspan class=\u0022brand-name\u0022\u003Esavoir\u003Cspan class=\u0022brand-period\u0022\u003E.\u003C/span\u003E\u003C/span\u003E\u003C/a\u003E\u003Cbutton type=\u0022button\u0022 class=\u0022sidebar-collapse-toggle\u0022 aria-label=\u0022Collapse sidebar\u0022 aria-expanded=\u0022true\u0022 title=\u0022Collapse sidebar\u0022\u003E\u003Csvg xmlns=\u0022http://www.w3.org/2000/svg\u0022 width=\u002216\u0022 height=\u002216\u0022 viewBox=\u00220 0 24 24\u0022 fill=\u0022none\u0022 stroke=\u0022currentColor\u0022 stroke-width=\u00222\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 class=\u0022lucide lucide-chevron-left\u0022 aria-hidden=\u0022true\u0022\u003E\u003Cpath d=\u0022m15 18-6-6 6-6\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003C/button\u003E\u003C/div\u003E\u003Cdiv class=\u0022project-switcher\u0022\u003E\u003Cbutton class=\u0022project-switch\u0022 type=\u0022button\u0022 disabled=\u0022\u0022 aria-label=\u0022Create your first project\u0022 aria-haspopup=\u0022true\u0022 aria-expanded=\u0022false\u0022\u003E\u003Cspan class=\u0022avatar\u0022\u003ES\u003C/span\u003E\u003Cspan class=\u0022project-switch-name\u0022\u003ECreate your first project\u003C/span\u003E\u003Csvg xmlns=\u0022http://www.w3.org/2000/svg\u0022 width=\u002214\u0022 height=\u002214\u0022 viewBox=\u00220 0 24 24\u0022 fill=\u0022none\u0022 stroke=\u0022currentColor\u0022 stroke-width=\u00222\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 class=\u0022lucide lucide-chevro\n\u2026[truncated]",
+        "durationMs": 115
+      }
+    ],
+    "executions": [
+      {
+        "source": "client-typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "D:\\Startup Projects\\Savoir\\client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "client-lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "D:\\Startup Projects\\Savoir\\client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\Startup Projects\\Savoir\\client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "client-production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\Startup Projects\\Savoir\\client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "client-home-route",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--port",
+          "3001"
+        ],
+        "cwd": "D:\\Startup Projects\\Savoir\\client",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

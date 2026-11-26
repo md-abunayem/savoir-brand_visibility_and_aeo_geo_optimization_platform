@@ -1,0 +1,10 @@
+# Allow-list keeps credentials, local modules, logs and deployment state out of builds.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!drizzle.config.ts
+!src/
+!src/**
+!drizzle/
+!drizzle/**

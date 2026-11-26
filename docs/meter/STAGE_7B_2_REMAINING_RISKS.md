@@ -1,0 +1,11 @@
+# Stage 7B.2 remaining financial risks
+
+| Priority | Remaining risk | Decision or evidence required |
+| --- | --- | --- |
+| High | The live operator API cannot distinguish a retried adjustment from a new one. | Keep automatic retries disabled. Review D24 and the tested command-receipt design before changing the API. Require a stable UUID generated once per confirmed command, derive actor from authenticated operator context, and require the same key on every transport retry. Bind actor, target, category, signed amount and normalized reason. Return the recorded original balance on exact replay. IP is audit context. Distinct commands with equal amounts remain legitimate. Review retention, caller compatibility and atomic cutover of every write-capable caller. |
+| High | SQL validates evidence markers. Storage durability, object content and integrity still depend on the evidence writer, immutable storage and operational controls. | Use restricted worker credentials, reconcile the stored content hash on authorized investigations, and retain ambiguity when storage or database acknowledgement is missing. Cross-service writes do not share a PostgreSQL transaction. |
+| High | The runtime worker lease authorizes service-wide completion. Possession of a valid lease is privileged. | Preserve lease secrecy, route authorization, tenant-scoped customer reads and existing database grants. Hosted queue, object storage and database recovery require separate release rehearsal. |
+| High | No approved commercial conversion between legacy and weighted credits; existing refund and refusal economics remain open. | Finance and Product must decide D01–D24 and review outstanding holds, grant provenance, restore cutoffs and monetary liability before any activation. Never infer losses or issue adjustments from missing evidence alone. |
+| Medium | Monitoring history and the standalone credit ledger are separate read models. | Keep run ID and terminal event as the operational reference. Design any future customer-history projection around this reference and avoid invoking a second wallet writer. |
+
+Stage 7B.3 is a separate commercial decision stage. Its review can use the local results and open issues above. Production release, operator replay activation, historical repair and weighted charging require their own approvals.

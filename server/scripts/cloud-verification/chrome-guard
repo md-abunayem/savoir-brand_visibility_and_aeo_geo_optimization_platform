@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    --no-sandbox) continue ;; # Kane 0.10.9 adds this on Linux.
+    --disable-*-sandbox*|--disable-web-security*|--ignore-certificate-errors*|--single-process|--no-zygote-sandbox)
+      echo 'Rejected unsafe Chrome option' >&2; exit 2 ;;
+  esac
+  args+=("$arg")
+done
+exec /opt/google/chrome/chrome "${args[@]}"

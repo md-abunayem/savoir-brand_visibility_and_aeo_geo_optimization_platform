@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.tmp
+.wrangler
+tmp
+logs
+drizzle
+package-lock.json
+README.md
+docs/setup-history.md

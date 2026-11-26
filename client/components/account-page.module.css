@@ -1,0 +1,31 @@
+.page { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+.heading { margin-bottom: 2px; }
+.heading :global(.eyebrow) { margin-bottom: 6px; }
+.heading h1 { margin: 0 0 5px; font-size: clamp(25px, 2.4vw, 32px); line-height: 1.2; }
+.heading > p:last-child, .card p { margin: 0; color: var(--muted); line-height: 1.6; }
+.heading > p:last-child { font-size: 12px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.side { display: grid; gap: 16px; }
+.card { min-width: 0; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,45,36,.04), 0 8px 24px rgba(15,45,36,.05); }
+.card h2 { margin: 0 0 4px; font-size: 15px; line-height: 1.4; }
+.card p { font-size: 12px; }
+.cardHeading { display: flex; justify-content: space-between; gap: 16px; color: var(--brand); }
+.cardHeading h2 { color: var(--ink); }
+.identity { display: flex; align-items: center; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.avatar { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 14px; background: var(--soft); color: var(--brand); font-size: 16px; font-weight: 700; }
+.identity div { min-width: 0; display: grid; gap: 2px; }
+.identity strong { font-size: 14px; }
+.identity div span, .details dd { overflow-wrap: anywhere; }
+.identity div span { color: var(--muted); font-size: 12px; }
+.details { display: grid; gap: 18px; margin: 22px 0; }
+.details div { display: grid; gap: 5px; }
+.details dt { color: var(--muted); font-size: 11px; }
+.details dd { margin: 0; font-size: 13px; font-weight: 600; }
+.note { padding-top: 16px; border-top: 1px solid var(--line); }
+.action { display: flex; gap: 12px; margin: 23px 0 18px; }
+.actionIcon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--soft); color: var(--brand); }
+.action strong { display: block; margin-bottom: 4px; font-size: 13px; }
+.links { display: grid; margin-top: 16px; }
+.links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--brand); font-size: 12px; font-weight: 600; }
+.session { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .card { padding: 20px; } .session { align-items: flex-start; flex-direction: column; } }

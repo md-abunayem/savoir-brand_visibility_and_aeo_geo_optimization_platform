@@ -1,0 +1,127 @@
+# Add to compose.yaml explicitly; the existing infrastructure-only workflow stays intact.
+x-backend: &backend
+  image: savoir-backend:${BACKEND_IMAGE_TAG:-local}
+  build:
+    context: .
+    target: runtime
+  env_file:
+    - ${BACKEND_ENV_FILE:-.env.docker}
+  environment:
+    HOST: 0.0.0.0
+    PORT: "8000"
+    REDIS_URL: redis://redis:6379
+  init: true
+  restart: unless-stopped
+  # Longer than the maximum application shutdown deadline (60 seconds).
+  stop_grace_period: 70s
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  frontend:
+    image: savoir-frontend:${FRONTEND_IMAGE_TAG:-local}
+    build:
+      context: ../client
+      target: runtime
+      args:
+        API_ORIGIN: http://api:8000
+    environment:
+      API_ORIGIN: http://api:8000
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/login', {signal: AbortSignal.timeout(5000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 6s
+      start_period: 40s
+      retries: 3
+
+  api:
+    <<: *backend
+    command: ["node", "dist/index.js"]
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8000/v1/health/ready', {signal: AbortSignal.timeout(5000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 6s
+      start_period: 20s
+      retries: 3
+
+  technical-audit-worker:
+    <<: *backend
+    command: ["node", "dist/workers/technical-audit.worker.js"]
+
+  monitoring-worker:
+    <<: *backend
+    profiles: [monitoring]
+    command: ["node", "dist/workers/monitoring.worker.js"]
+
+  publishing-worker:
+    <<: *backend
+    profiles: [publishing]
+    command: ["node", "dist/workers/publishing.worker.js"]
+
+  email-worker:
+    <<: *backend
+    profiles: [email]
+    command: ["node", "dist/workers/email.worker.js"]
+
+  general-worker:
+    <<: *backend
+    profiles: [general]
+    command: ["node", "dist/workers/index.js"]
+
+  tools:
+    <<: *backend
+    image: savoir-backend-tools:${BACKEND_IMAGE_TAG:-local}
+    build:
+      context: .
+      target: development
+    profiles: [tools]
+    restart: "no"
+    env_file:
+      - ${BACKEND_ENV_FILE:-.env.docker}
+      - path: ${BACKEND_ADMIN_ENV_FILE:-.env.docker.admin}
+        required: false
+    command: ["npm", "run", "db:migrate"]
+
+  dashboard-cache:
+    image: redis:7-alpine
+    profiles: [cache]
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
