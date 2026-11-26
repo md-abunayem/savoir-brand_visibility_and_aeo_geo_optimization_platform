@@ -1,0 +1,155 @@
+{
+  "package": "Savoir verification owner-review package",
+  "prepared_date": "2026-11-26",
+  "timezone": "Asia/Dhaka",
+  "publication_status": "Not published; owner approval, repository containment and eligibility confirmation pending",
+  "development_history": "Platform predates hackathon; verification workflow and local pricing correction are event work",
+  "files": [
+    {
+      "path": "01-project-description.md",
+      "bytes": 1735,
+      "sha256": "465fd103cd450503d6993348337e6492ea6eb13627cff6c2463d440dcaf6ae2a",
+      "source_copy_sha256": "cc1cc076de2bc98c9518d131ef437e23433dd40b48d00668589e128723af14ac",
+      "source_copy_bytes": 1748,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "02-verification-workflow.md",
+      "bytes": 1825,
+      "sha256": "5d24c24413f1fad31feafc4fad061c5ed8c395267e403e1b5bbec72834776e7e",
+      "source_copy_sha256": "3c23fe8194233639a4a8c89e0f4163f1f610a97a27ff84242ef1db4f72742002",
+      "source_copy_bytes": 1835,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "03-technical-testing-report.md",
+      "bytes": 3524,
+      "sha256": "08df146777dc057f7439b303817ca5663584800ceed133f0ad2eeb11ec46d505",
+      "source_copy_sha256": "9789fa8b93bede74a70832f5ede3773cc432185aa04915fdbc5b7ef6235d57cd",
+      "source_copy_bytes": 3550,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "04-pricing-comparison.md",
+      "bytes": 1837,
+      "sha256": "2a3649541e30e26269dd71475c786350dda5943787722a8e76059f8c63f1ae62",
+      "source_copy_sha256": "4f07e7aca4944faa910e225980e0f1e05c3e69af86a04d5184c39fe6a7ed2ffd",
+      "source_copy_bytes": 1856,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "05-correction-summary.md",
+      "bytes": 1507,
+      "sha256": "af30de6b6bc5b66b064322ef75de7cfa9d25362269949655911c21baf44c7298",
+      "source_copy_sha256": "526502eda9a426e561283091949362096f465dadd8539f00737a27d3739bb63f",
+      "source_copy_bytes": 1521,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "06-demonstration-script.md",
+      "bytes": 2999,
+      "sha256": "14f70dd779737eeec1a1449d990f83b5452c19e9f1e1689a301c2ae171601582",
+      "source_copy_sha256": "06d2a63abf9b3cf8b5b6bf73601ec9740288170659253e086231946adcdd7288",
+      "source_copy_bytes": 3012,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "07-social-post-drafts.md",
+      "bytes": 1150,
+      "sha256": "952d563809d30717516ad88145f46a05601f5f5f71e820357a21bc9a05e9cace",
+      "source_copy_sha256": "ade3383161e7a8c952a4b2d258baa84f594bcd03ec5806b925035bf11ddfd862",
+      "source_copy_bytes": 1163,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "pricing-correction.patch",
+      "bytes": 20572,
+      "sha256": "7f68b8e89ad20ec915dace52d24586be05f12f5acad788546df036ce6a966cf8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4211,
+      "sha256": "59b7095fabb889538969ffd6c41bb1a64b55bd67d0be4a8e95222b972203bc7a",
+      "source_copy_sha256": "edbb910c90bfc53ac5f4d8ea26270cfff036a002cbaaa09a9461cf5d2dacb498",
+      "source_copy_bytes": 4256,
+      "git_normalization": "Hash describes staged Git blob; source copy hash retained separately because repository line-ending rules normalize text."
+    },
+    {
+      "path": "screenshots/pricing-before.jpg",
+      "bytes": 75475,
+      "sha256": "e01581f188e77aace5628e9ea02ed9bba6af303eb67766caf3b0793113884323",
+      "execution_id": "19d8f910-8416-4b32-8441-1f362d5c9b31",
+      "caption": "FAILED/BROKEN: screenshot shows static price claims and an empty category",
+      "transformation": "None; byte-identical inspected original screenshot"
+    },
+    {
+      "path": "screenshots/protected-route-login.jpg",
+      "bytes": 83323,
+      "sha256": "b987103e8ea6ead182d89cf8801ee8aae3ff632d49d0a725bc8a66821bede14e",
+      "execution_id": "b9cba434-db55-4093-a2f5-a9a749669c7e",
+      "caption": "BROKEN: screenshot timeout; /login observed after protected dashboard",
+      "transformation": "None; byte-identical inspected original screenshot"
+    },
+    {
+      "path": "screenshots/signup-mismatch.jpg",
+      "bytes": 97058,
+      "sha256": "a746830919107407d29f833a17c33e7076f197e3f6885b4aeadcdb35094f6620",
+      "execution_id": "18de5c5c-ded3-4dd6-ae43-347b1b8d5672",
+      "caption": "PASSED: password mismatch assertion; synthetic input only",
+      "transformation": "None; byte-identical inspected original screenshot"
+    }
+  ],
+  "native_evidence": [
+    {
+      "execution_id": "18de5c5c-ded3-4dd6-ae43-347b1b8d5672",
+      "case": "SAV-FUNC-PUB-002",
+      "terminal": "PASSED",
+      "native": "passed",
+      "sha256": "e2ac5ab9d0267a2b046580deb06874e1b1b074c4b08bba03d36f3a034189d6ff",
+      "included": false
+    },
+    {
+      "execution_id": "b9cba434-db55-4093-a2f5-a9a749669c7e",
+      "case": "SAV-FUNC-PUB-001",
+      "terminal": "FAILED",
+      "native": "broken",
+      "sha256": "1bb156eb70e75fd3621d6ba1caf49506f9e0b98a2afa63f793469e2c29cabfcd",
+      "included": false
+    },
+    {
+      "execution_id": "19d8f910-8416-4b32-8441-1f362d5c9b31",
+      "case": "SAV-PUB-001",
+      "terminal": "FAILED",
+      "native": "broken",
+      "sha256": "96c13c2645877afecea656cdcefc8ff7550db8f777e323f0d03dbf0981248e87",
+      "included": false
+    },
+    {
+      "execution_id": "68e20c9a-7284-406c-984b-7f241434aad3",
+      "case": "SAV-P3-PUB-001",
+      "terminal": "FAILED",
+      "native": "broken",
+      "sha256": "fa77ae41029c96cc37f4f1d20da4f8b9fe2353133746103c91b7826804c23971",
+      "included": false
+    }
+  ],
+  "review": {
+    "scope": "Only files listed here; manifest intentionally has no self-hash",
+    "screenshots": "Inspected public interface and synthetic inputs; masked passwords; no identified customer information",
+    "excluded": [
+      "Credentials",
+      "Native packs",
+      "HARs",
+      "Cookies",
+      "Raw logs",
+      "Credit receipts",
+      "Internal financial models",
+      "Customer data",
+      "Git history"
+    ],
+    "full_repository_cleared": false,
+    "secret_scan": "Gitleaks 8.28.0 directory scan: exit 0, zero findings; supplemental secret-pattern review passed. Limited to package contents.",
+    "patch_scope": "Four client paths only; two runtime components and two synthetic test files; no configuration or database changes.",
+    "hash_scope": "sha256 and bytes describe committed Git blobs; source_copy fields preserve pre-Git text where line-ending normalization changes bytes. Screenshot hashes remain unchanged."
+  }
+}

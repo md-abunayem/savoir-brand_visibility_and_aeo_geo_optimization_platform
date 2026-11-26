@@ -32,10 +32,6 @@ node_modules/
 # Ignore environment files at any level
 
 # Environment files
-.env
-.env.*
-**/.env
-**/.env.*
 
 # Allow safe environment templates
 !.env.example
