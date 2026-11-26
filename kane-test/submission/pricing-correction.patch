@@ -1,0 +1,459 @@
+diff --git a/client/components/customer-pricing.tsx b/client/components/customer-pricing.tsx
+index ad4dbd7..6807590 100644
+--- a/client/components/customer-pricing.tsx
++++ b/client/components/customer-pricing.tsx
+@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
+ import { Check, Minus } from "lucide-react";
+ import { api } from "../lib/api";
+ import type { MeterPlan } from "../lib/landing-server";
+-import { DEFAULT_METER_PLANS } from "../lib/pricing-catalog";
+ import styles from "./customer-meter.module.css";
+
+ type Plan = MeterPlan;
+@@ -32,29 +31,12 @@ const FEATURED_SLUGS = new Set([
+ const HIGHLIGHT_SLUGS = new Set(["brand-pro", "agency-growth"]);
+ const DARK_SLUGS = new Set(["brand-scale", "agency-enterprise-plus"]);
+
+-function formatPrice(plan: Plan, annual = false) {
+-  const raw = Number(plan.price);
+-  const amount =
+-    annual && plan.cadence === "monthly" && raw > 0
+-      ? Math.round(raw * 0.8)
+-      : raw;
++function formatPrice(plan: Plan) {
+   return new Intl.NumberFormat(undefined, {
+     style: "currency",
+     currency: plan.currency,
+     currencyDisplay: "code",
+-  }).format(amount);
+-}
+-
+-function annualSavings(plan: Plan) {
+-  const raw = Number(plan.price);
+-  if (plan.cadence !== "monthly" || raw <= 0) return null;
+-  const saved = Math.round(raw * 12 * 0.2);
+-  return new Intl.NumberFormat(undefined, {
+-    style: "currency",
+-    currency: plan.currency,
+-    currencyDisplay: "code",
+-    maximumFractionDigits: 0,
+-  }).format(saved);
++  }).format(Number(plan.price));
+ }
+
+ function splitLabel(label: string) {
+@@ -71,7 +53,6 @@ export function PublishedPricing({
+   const [plans, setPlans] = useState<Plan[] | null>(initialPlans);
+   const [error, setError] = useState(false);
+   const [retry, setRetry] = useState(0);
+-  const [annual, setAnnual] = useState(false);
+   const [showAllMatrix, setShowAllMatrix] = useState(false);
+   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+@@ -93,13 +74,14 @@ export function PublishedPricing({
+         auth: false,
+       })
+       .then((next) => {
++        if (controller.signal.aborted) return;
+         setError(false);
+         setPlans(next);
+       })
+       .catch(() => {
+-        if (!controller.signal.aborted && !initialPlans) {
+-          setError(false);
+-          setPlans(DEFAULT_METER_PLANS);
++        if (!controller.signal.aborted) {
++          setError(true);
++          setPlans(null);
+         }
+       });
+     return () => controller.abort();
+@@ -116,14 +98,6 @@ export function PublishedPricing({
+     visible && visible.length > 4
+       ? visible.filter((p) => !FEATURED_SLUGS.has(p.slug))
+       : [];
+-  const startingText =
+-    segments[active][0] === "individual_brand"
+-      ? annual
+-        ? "Free preview ($0) · Paid plans from USD 7.00/mo billed annually · One-time pass USD 5.00"
+-        : "Free preview ($0) · Paid plans from USD 9.00/mo · One-time pass USD 5.00"
+-      : annual
+-        ? "Starting at USD 39.00/mo billed annually · Agency plans from USD 79.00/mo"
+-        : "Starting at USD 49.00/mo · Agency plans from USD 99.00/mo";
+
+   return (
+     <section
+@@ -166,25 +140,6 @@ export function PublishedPricing({
+             </button>
+           ))}
+         </div>
+-        <div className={styles.billingToggle} role="group" aria-label="Billing interval">
+-          <button
+-            type="button"
+-            className={!annual ? styles.billingActive : ""}
+-            aria-pressed={!annual}
+-            onClick={() => setAnnual(false)}
+-          >
+-            Monthly
+-          </button>
+-          <button
+-            type="button"
+-            className={annual ? styles.billingActive : ""}
+-            aria-pressed={annual}
+-            onClick={() => setAnnual(true)}
+-          >
+-            Annual <span className={styles.savePill}>Save 20%</span>
+-          </button>
+-        </div>
+-        <p className={styles.startingBanner}>{startingText}</p>
+       </div>
+
+       {segments.map(([segment, label], i) => (
+@@ -245,17 +200,10 @@ export function PublishedPricing({
+                           </div>
+                           <div className={styles.tierPrice}>
+                             <div className={styles.tierPriceRow}>
+-                              <strong>{formatPrice(p, annual)}</strong>
+-                              {annual && annualSavings(p) && (
+-                                <span className={styles.savePill}>
+-                                  Save {annualSavings(p)}/yr
+-                                </span>
+-                              )}
++                              <strong>{formatPrice(p)}</strong>
+                             </div>
+                             <span className={styles.cadence}>
+-                              {annual && p.cadence === "monthly" && Number(p.price) > 0
+-                                ? "per month, billed annually"
+-                                : cadence[p.cadence]}
++                              {cadence[p.cadence]}
+                             </span>
+                           </div>
+                           <p className={styles.tierDesc}>
+@@ -426,12 +374,10 @@ export function PublishedPricing({
+                                 {showAllMatrix && (
+                                   <>
+                                     <strong className={styles.matrixTierPrice}>
+-                                      {formatPrice(p, annual)}
++                                      {formatPrice(p)}
+                                     </strong>
+                                     <span className={styles.matrixTierCadence}>
+-                                      {annual && p.cadence === "monthly" && Number(p.price) > 0
+-                                        ? "per mo, billed annually"
+-                                        : cadence[p.cadence]}
++                                      {cadence[p.cadence]}
+                                     </span>
+                                   </>
+                                 )}
+diff --git a/client/components/landing-chrome.tsx b/client/components/landing-chrome.tsx
+index 518806a..7131d98 100644
+--- a/client/components/landing-chrome.tsx
++++ b/client/components/landing-chrome.tsx
+@@ -612,145 +612,20 @@ export function LandingHeader({
+                 aria-label="Pricing overview"
+               >
+                 <div className="mega-menu-grid">
+-                  {/* Column 1: For Brands */}
+-                  <div className="mega-menu-col">
+-                    <span className="mega-col-heading">For Brands</span>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("individual_brand")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Free Preview · $0</strong>
+-                        <p>
+-                          2 four-engine cycles · 72 credits · 10 crawl pages.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("individual_brand")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Entry Pass · $5</strong>
+-                        <p>
+-                          8 cycles · 288 credits · One-time evaluation pass.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("individual_brand")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Micro to Essential · $9 - $29/mo</strong>
+-                        <p>
+-                          26 to 125 cycles · Weekly to lightweight daily tracking.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("individual_brand")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Starter to Pro · $49 - $99/mo</strong>
+-                        <p>
+-                          195 to 435 cycles · Studio docs · Action recommendations.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("individual_brand")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Business to Scale · $149 - $349/mo</strong>
+-                        <p>
+-                          Up to 1,380 cycles · 49.6k credits · Multi-brand analytics.
+-                        </p>
+-                      </div>
+-                    </a>
+-                  </div>
+-
+-                  {/* Column 2: For Agencies */}
+-                  <div className="mega-menu-col">
+-                    <span className="mega-col-heading">For Agencies</span>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("agency_company")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Prospecting · $49/mo</strong>
+-                        <p>
+-                          150 cycles · 5.4k credits · 2 brands / 2 seats.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("agency_company")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Agency Lite &amp; Studio · $99 - $149/mo</strong>
+-                        <p>
+-                          300 to 530 cycles · Collaborative pitch &amp; client audits.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("agency_company")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Agency Team &amp; Growth · $199 - $299/mo</strong>
+-                        <p>
+-                          740 to 1,140 cycles · Pooled monitoring · 10 brands.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("agency_company")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Agency Pro &amp; Scale · $499 - $599/mo</strong>
+-                        <p>
+-                          Up to 2,190 cycles · 78.8k credits · 25 brands / 12 seats.
+-                        </p>
+-                      </div>
+-                    </a>
+-
+-                    <a
+-                      href={`${prefix}#pricing`}
+-                      className="mega-menu-card"
+-                      onClick={() => selectPricingSegment("agency_company")}
+-                    >
+-                      <div className="mega-card-body">
+-                        <strong>Enterprise Team to Plus · $999 - $1,499/mo</strong>
+-                        <p>
+-                          3,450 to 5,300 cycles · 190.8k credits · 100 brands / 40 seats.
+-                        </p>
+-                      </div>
+-                    </a>
+-                  </div>
++                  <a
++                    href={`${prefix}#pricing`}
++                    className="mega-menu-card"
++                    onClick={() => selectPricingSegment("individual_brand")}
++                  >
++                    Individual Brands
++                  </a>
++                  <a
++                    href={`${prefix}#pricing`}
++                    className="mega-menu-card"
++                    onClick={() => selectPricingSegment("agency_company")}
++                  >
++                    Agencies &amp; Companies
++                  </a>
+                 </div>
+
+                 <div className="mega-menu-footer">
+diff --git a/client/tests/browser/customer-meter.spec.ts b/client/tests/browser/customer-meter.spec.ts
+index 05b7afd..3c9bfd6 100644
+--- a/client/tests/browser/customer-meter.spec.ts
++++ b/client/tests/browser/customer-meter.spec.ts
+@@ -44,7 +44,7 @@ test("mobile price comparison supports keyboard tabs, currency, cadence and expl
+   await page.goto("/pricing");
+   await expect(page.getByText(/GBP.*5\.00/)).toBeVisible();
+   await expect(page.getByText(/one-time pass/)).toBeVisible();
+-  await expect(page.getByText(/studio.*Planned.*gated/)).toBeVisible();
++  await expect(page.getByRole("row", { name: /studio.*Planned.*gated/i })).toBeVisible();
+   const brands = page.getByRole("tab", { name: "Individual Brands" });
+   await brands.focus();
+   await page.keyboard.press("ArrowRight");
+@@ -54,7 +54,7 @@ test("mobile price comparison supports keyboard tabs, currency, cadence and expl
+   await expect(
+     page.getByRole("tabpanel", { name: "Agencies & Companies" }),
+   ).toContainText(/JPY.*1,499.*per month/);
+-  await expect(page.getByRole("heading", { name: "Evaluation" })).toHaveCount(
++  await expect(page.getByRole("article").filter({ hasText: "Evaluation" })).toHaveCount(
+     0,
+   );
+   expect(
+@@ -77,14 +77,70 @@ test("an unpublished catalog displays an empty state for each audience", async (
+     r.fulfill({ json: { success: true, data: [] } }),
+   );
+   await page.goto("/pricing");
+-  await expect(page.getByRole("status")).toContainText(
++  await expect(page.locator("#pricing").getByRole("status")).toContainText(
+     "No Meter plans are published for Individual Brands",
+   );
++  const pricing = page.locator("#pricing");
++  await expect(pricing.getByRole("article")).toHaveCount(0);
++  await expect(pricing).not.toContainText(/USD|Save 20%|Free preview/);
+   await page.getByRole("tab", { name: "Agencies & Companies" }).click();
+-  await expect(page.getByRole("status")).toContainText(
++  await expect(page.locator("#pricing").getByRole("status")).toContainText(
+     "No Meter plans are published for Agencies & Companies",
+   );
+ });
++test("homepage Pricing link shows only published offers and their actual cadence", async ({ page }) => {
++  const preview = { ...plan, slug: "preview", label: "Fixture preview", cadence: "free_acquisition", price: "0" };
++  const monthly = { ...plan, slug: "monthly", label: "Fixture monthly", cadence: "monthly", price: "14.50" };
++  await page.route("**/v1/billing/meter/catalog", route =>
++    route.fulfill({ json: { success: true, data: [preview, monthly, plan] } }),
++  );
++  await page.goto("/");
++  const link = page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Pricing", exact: true });
++  await link.hover();
++  const menu = page.getByRole("region", { name: "Pricing overview" });
++  await expect(menu.getByRole("link", { name: "Individual Brands" })).toBeVisible();
++  await expect(menu).not.toContainText(/\$|USD/);
++  await link.click();
++  await expect(page).toHaveURL(/#pricing$/);
++  const pricing = page.locator("#pricing");
++  const cards = pricing.getByRole("article");
++  await expect(cards).toHaveCount(3);
++  await expect(cards.filter({ hasText: "Fixture preview" })).toContainText(/GBP.*0.00.*free acquisition/i);
++  await expect(cards.filter({ hasText: "Fixture monthly" })).toContainText(/GBP.*14.50.*per month/i);
++  await expect(cards.filter({ hasText: "Evaluation" })).toContainText(/GBP.*5.00.*one-time pass/i);
++  await expect(pricing.getByRole("button", { name: /Annual/i })).toHaveCount(0);
++  await expect(pricing).not.toContainText(/billed annually|Save 20%/i);
++  await pricing.getByRole("tab", { name: "Agencies & Companies" }).click();
++  await expect(pricing.getByRole("status")).toContainText("No Meter plans are published");
++  await expect(pricing.getByRole("article")).toHaveCount(0);
++});
++
++test("standalone pricing exposes loading and API failure, then recovers on retry", async ({ page }) => {
++  let releaseResponse!: () => void;
++  const gate = new Promise<void>(resolve => { releaseResponse = resolve; });
++  let requests = 0;
++  await page.route("**/v1/billing/meter/catalog", async route => {
++    if (++requests === 1) {
++      await gate;
++      await route.fulfill({ status: 503, json: { success: false } });
++    } else {
++      await route.fulfill({ json: { success: true, data: [plan] } });
++    }
++  });
++  await page.goto("/pricing", { waitUntil: "domcontentloaded" });
++  const pricing = page.locator("#pricing");
++  try {
++    await expect(pricing.getByRole("status")).toContainText("Loading published plans");
++    await expect(pricing).not.toContainText(/Paid plans from|Save 20%|Free preview/);
++  } finally {
++    releaseResponse();
++  }
++  await expect(pricing.getByRole("alert")).toContainText("Pricing could not be loaded");
++  await expect(pricing.getByRole("article")).toHaveCount(0);
++  await pricing.getByRole("button", { name: "Retry" }).click();
++  await expect(pricing.getByRole("article")).toContainText("Evaluation");
++});
++
+ test("billing reads show exhaustion, pending work and uncertainty without invoking checkout or initializing billing", async ({
+   page,
+ }) => {
+diff --git a/client/tests/published-pricing.test.ts b/client/tests/published-pricing.test.ts
+new file mode 100644
+index 0000000..726fab1
+--- /dev/null
++++ b/client/tests/published-pricing.test.ts
+@@ -0,0 +1,48 @@
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { describe, expect, it } from "vitest";
++import { PublishedPricing } from "../components/customer-pricing";
++import type { MeterPlan } from "../lib/landing-server";
++
++const monthly: MeterPlan = {
++  slug: "fixture", label: "Brand monthly", segment: "individual_brand",
++  version: 1, price: "13.50", currency: "USD", cadence: "monthly",
++  cycles: 1, credits: 36, responses: 4, pages: 1, documents: 0,
++  scans: 0, reviews: 0, brands: 1, seats: 1, features: [],
++};
++
++function render(initialPlans: MeterPlan[] | null) {
++  return renderToStaticMarkup(createElement<{ initialPlans: MeterPlan[] | null }>(PublishedPricing, { initialPlans }));
++}
++
++describe("public pricing uses published segment data", () => {
++  it("shows loading without claiming that any offers are available", () => {
++    const html = render(null);
++    expect(html).toContain("Loading published plans");
++    expect(html).not.toMatch(/Paid plans from|Free preview|Save 20%|No Meter plans/);
++  });
++
++  it.each([{ plans: [] }, { plans: [{ ...monthly, segment: "agency_company" }] }])(
++    "shows an empty Individual Brands category without price claims",
++    ({ plans }) => {
++      const html = render(plans);
++      expect(html).toContain("No Meter plans are published for Individual Brands");
++      expect(html).not.toMatch(/USD|Free preview|Annual|<article/);
++    },
++  );
++
++  it("renders catalog prices for a monthly plan, free preview and one-time pass", () => {
++    const html = render([
++      monthly,
++      { ...monthly, slug: "preview", label: "Fixture preview", price: "0", cadence: "free_acquisition" },
++      { ...monthly, slug: "pass", label: "Fixture pass", price: "6.25", cadence: "one_time" },
++    ]);
++    expect(html).toMatch(/USD\s*13\.50/);
++    expect(html).toContain("per month");
++    expect(html).toMatch(/USD\s*0\.00/);
++    expect(html).toContain("free acquisition");
++    expect(html).toMatch(/USD\s*6\.25/);
++    expect(html).toContain("one-time pass");
++    expect(html).not.toMatch(/Save 20%|billed annually|Billing interval|Paid plans from/);
++  });
++});

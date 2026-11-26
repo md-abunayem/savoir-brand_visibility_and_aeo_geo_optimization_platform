@@ -6,6 +6,12 @@
 > **Database:** PostgreSQL 16 + pgvector + Drizzle ORM\
 > **Queue:** BullMQ + Redis | **Storage:** Neon Object Storage (S3-compatible)
 
+## Kane-Codex verification showcase
+
+The [submission package README](kane-test/submission/README.md) contains the final demonstration script, evidence selection, development-history disclosure and social drafts. Hosted signup validation passed all 11 steps with a password-mismatch assertion and no captured POST requests. The protected dashboard redirected to login, while its Kane run retained a native BROKEN capture verdict. The selected local functional suites completed 199 unique checks across 28 suites after an isolated follow-up resolved the earlier bcrypt timeout. The local pricing correction passed four browser regressions; hosted correction re-verification is pending deployment. Authenticated module testing is blocked on the dedicated QA account and fixtures.
+
+Savoir's application predates the event. Hackathon eligibility for the new verification workflow is unconfirmed; no public submission or release is implied.
+
 ## Content Studio and Publishing
 
 The content workflow now covers verified brand/product memory, customer-question
