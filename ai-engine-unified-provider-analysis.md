@@ -107,8 +107,8 @@ flowchart LR
 
 Looking at your `.env`, you already have:
 ```env
-SERP_PROVIDER_API_KEY=f159627...   ✅ (Serper.dev) — Live Google SERP data
-OPENROUTER_API_KEY=sk-or-v1-...   ✅ (Gemma free) — Free ungrounded baseline
+SERP_PROVIDER_API_KEY=
+OPENROUTER_API_KEY=
 OPENAI_API_KEY=your_openai_...    ⚠️  Placeholder — not set → needs real key
 GEMINI_API_KEY=                   ⚠️  Not set → most critical gap
 ```
@@ -181,7 +181,7 @@ OPENAI_MODEL=gpt-4o
 - Already fully configured in your `.env`
 
 ```env
-OPENROUTER_API_KEY=sk-or-v1-...  ✅ Already set
+OPENROUTER_API_KEY=
 OPENROUTER_MODEL=google/gemma-4-31b-it:free  ✅ Already set
 ```
 
@@ -193,7 +193,7 @@ OPENROUTER_MODEL=google/gemma-4-31b-it:free  ✅ Already set
 
 ```env
 # OpenRouter-only setup (budget mode, loses grounding)
-OPENROUTER_API_KEY=sk-or-v1-...
+OPENROUTER_API_KEY=
 OPENROUTER_MODEL=google/gemma-4-31b-it:free
 
 # You could also route paid models via OpenRouter:
@@ -246,11 +246,11 @@ GEMINI_API_KEY=AIza...
 # 2. Get from: https://platform.openai.com/api-keys  
 OPENAI_API_KEY=sk-...
 
-# 3. Already set ✅
-SERP_PROVIDER_API_KEY=f159627eee96917a227820004bc75ac792eef03e
+# 3. Configure privately on the API Worker.
+SERP_PROVIDER_API_KEY=
 
-# 4. Already set ✅
-OPENROUTER_API_KEY=sk-or-v1-3764013f...
+# 4. Configure privately on the API Worker.
+OPENROUTER_API_KEY=
 OPENROUTER_MODEL=google/gemma-4-31b-it:free
 ```
 

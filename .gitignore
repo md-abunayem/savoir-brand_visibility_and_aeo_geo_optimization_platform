@@ -48,6 +48,14 @@ node_modules/
 !**/.env.*.example
 
 # Local credentials and secrets
+**/.dev.vars*
+**/gitleaks-report*.json
+**/security-remediation.private.*
+/private-publication/
+# These historical paths require owner-approved removal from the Git index.
+/Savoir_Meter_Codex_Implementation_Kit/
+/docs/pricing/
+/docs/meter/*FINANCIAL_HARDENING_REPORT.md
 **/secrets/
 **/.secrets/
 *.pem
@@ -152,6 +160,26 @@ lerna-debug.log*
 # ============================================================
 # 8. TESTING
 # ============================================================
+
+# Kane captures and private runtime state. Store production sessions under tmp/.
+**/.testmuai/
+*.evidence
+/kane-test/**/output-*/
+/kane-test/**/private/
+/kane-test/**/evidence/
+/kane-test/**/screenshots/
+/kane-test/**/*.ndjson
+/kane-test/**/*.stderr
+/kane-test/**/*.png
+/kane-test/**/*.jpg
+/kane-test/**/*.jpeg
+/kane-test/**/*.webp
+/kane-test/**/*.webm
+/kane-test/**/*.mp4
+/kane-test/**/*.har
+/kane-test/**/cookies*.json
+/kane-test/**/storageState*.json
+/kane-test/**/variables*.json
 
 **/test-results/
 **/playwright-report/

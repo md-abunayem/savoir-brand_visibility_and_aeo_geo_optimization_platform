@@ -1,0 +1,9 @@
+# Phase 1 test plan
+
+**SAV-PUB-001** begins on the signed-out production homepage. A visitor must be able to follow the main Pricing link and see identifiable pricing options. Record the final URL, the names of the visible options, and whether the link opened a standalone page or a section of the homepage. A heading or tab selector alone cannot establish that plans appeared. No plan selection, form submission or transaction is authorized.
+
+The checkout’s [landing component](../client/components/landing.tsx) links to `/pricing`. The [pricing route](../client/app/pricing/page.tsx) renders [PublishedPricing](../client/components/customer-pricing.tsx), which loads `/v1/billing/meter/catalog` and has separate loading, error and empty states. The [previous production capture](hosted-landing-review.md) identified a different top-level navigation. A working anchor can establish pricing discovery; record any difference from the expected standalone route separately.
+
+Run once with Kane 0.10.9, Savoir/prod OAuth, headless Chrome, agent output, eight maximum steps and a 180-second CLI timeout. On Windows use one plain-text objective argument with no embedded quotation marks. Compare it to the objective in Kane’s persisted test. Preserve the terminal result, per-step actions, screenshots, final destination and sealed evidence. Report incomplete checks individually even when the CLI passes.
+
+The [authenticated requirements](authenticated-requirements.md) define the next nine cases. Use a verified dedicated customer account and known synthetic records. Missing fixtures block the relevant checks. Paid assurance generation, authenticated execution, project changes and post-fix re-verification need separate approval. P0 covers access to the workspace, P1 covers the primary customer journeys and P2 covers downstream editing and follow-up.
